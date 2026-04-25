@@ -1,0 +1,50 @@
+# ============================================================
+# IndicUALM — .gitignore
+# Strategy:
+#   - models/     → Git LFS (tracked but stored externally)
+#   - data/       → IGNORED entirely (re-download from HuggingFace)
+#   - checkpoints/→ IGNORED entirely (re-run training to regenerate)
+#   - results/    → TRACKED normally (small CSVs + PNGs for paper)
+# ============================================================
+
+# ── Large data — never commit raw datasets ──────────────────
+data/
+checkpoints/
+
+# ── Python cache ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# ── Jupyter ─────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Virtual environments ─────────────────────────────────────
+venv/
+env/
+.env
+*.egg-info/
+
+# ── OS junk ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
+runs/
+wandb/
+lightning_logs/
+
+# ── Temporary files ──────────────────────────────────────────
+*.tmp
+*.swp
+*.bak
+
+# ── HuggingFace cache (if inside project dir) ───────────────
+.cache/
+
+# ── Model weight files — handled by Git LFS instead ─────────
+# (defined in .gitattributes — do NOT add them here or LFS won't work)
